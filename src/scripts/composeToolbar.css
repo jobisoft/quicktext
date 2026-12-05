@@ -117,6 +117,10 @@ button {
   min-width: 180px;
   max-width: min(420px, calc(100vw - 8px));
   overflow-y: auto;
+  /* The width comes from the labels. A classic (always visible) scrollbar
+     would take its room from them and cut them off, so its room is reserved
+     up front. Overlay scrollbars need none (#678). */
+  scrollbar-gutter: stable;
   padding: 4px 0;
   background: light-dark(#ffffff, #2f3237);
   border: 1px solid light-dark(#c9cdd3, #50545c);
