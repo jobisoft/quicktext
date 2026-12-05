@@ -35,6 +35,14 @@ export function isShortcutAdvForced(modifier) {
   return isWin() && modifier === "alt";
 }
 
+// Windows types a character for Alt + numpad digits (Alt codes: Alt+0170 is
+// ª, even Alt+1 is ☺). With Alt as the modifier, those keys belong to Windows:
+// taking any of them would break the character, so the shortcuts only use the
+// number row there (#675).
+export function isWindowsAltCode(e, modifier) {
+  return isWin() && modifier === "alt" && /^Numpad[0-9]$/.test(e.code);
+}
+
 // Whether modifier+digit is taken by Thunderbird itself and never reaches the
 // editor: ⌘1 is Window > Mail in the compose window on macOS, and macOS hands
 // menu shortcuts to the menu before the page sees the key.

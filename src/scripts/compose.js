@@ -201,6 +201,10 @@ function shortcutKeyDown(e) {
     if (!hasMatchingModifier(e, shortcutModifier)) {
         return;
     }
+    // Alt + numpad on Windows types an Alt code, see isWindowsAltCode().
+    if (shortcutsHelper.isWindowsAltCode(e, shortcutModifier)) {
+        return;
+    }
 
     const digit = shortcutsHelper.getShortcutDigit(e);
     if (shortcutTypeAdv) {
