@@ -531,7 +531,12 @@ fieldset legend {
   padding: 4px 6px;
   background: var(--bg-input);
   color: var(--text);
-  font-size: 13px;
+  /* The template is shown in the message font (the default proportional font
+     and size from Thunderbird's settings), as in the message editor, not in
+     the manager's UI font (#679). */
+  font-family: initial;
+  font-size: medium;
+  line-height: normal;
 }
 .body-row .wysiwyg[contenteditable="false"] { background: var(--bg-disabled); }
 .body-row .wysiwyg:focus { outline: 1px solid var(--accent); }
@@ -544,6 +549,10 @@ fieldset legend {
   padding: revert;
 }
 .body-row .wysiwyg :where(ul, ol) { list-style: revert; }
+/* The field has its own padding, so the outer margins of the first and last block would only
+   add an empty gap at the top and bottom of the editor. */
+.body-row .wysiwyg > :first-child { margin-top: 0; }
+.body-row .wysiwyg > :last-child { margin-bottom: 0; }
 
 .wysiwyg-toolbar {
   display: flex;

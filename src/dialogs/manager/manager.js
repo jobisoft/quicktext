@@ -3350,7 +3350,7 @@ async function init() {
   };
 
   // WYSIWYG editor for text/html templates.
-  htmlEditor = new Squire(document.getElementById("text-body-html"), { sanitizeToDOMFragment });
+  htmlEditor = new Squire(document.getElementById("text-body-html"), { sanitizeToDOMFragment, blockTag: "P" });
   htmlEditor.addEventListener("input", () => { squireEdited = true; markSelectedBundleChanged(); });
   htmlEditor.addEventListener("pathChange", updateToolbarState);
   const toolbar = document.getElementById("wysiwyg-toolbar");
