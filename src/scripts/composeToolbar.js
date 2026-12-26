@@ -121,7 +121,7 @@
       resizeObserver.observe(bar);
     }
     const height = bar.getBoundingClientRect().height;
-    spaceSheet.replaceSync(`${SPACE_SELECTOR} { margin-top:${bodyMarginTop + height}px !important; }`);
+    spaceSheet.replaceSync(`${SPACE_SELECTOR} { margin-top:${bodyMarginTop + height}px !important; } html, body { scroll-padding-top:${bodyMarginTop + height}px !important; }`);
   }
 
   function releaseSpace() {
