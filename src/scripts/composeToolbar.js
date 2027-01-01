@@ -7,7 +7,7 @@
 // Compose-document side of /modules/composeToolbar.mjs. Injected via
 // tabs.executeScript, possibly several times, hence the guard.
 //
-// Layout "fixed": the host is an empty inline element in <body>; the bar
+// Layout "fixed": the host is an empty element outside the editable <body>; the bar
 // inside it is fixed at the top of the editor. The body gets a top margin of
 // the bar's height, so the toolbar never covers any content.
 
@@ -82,9 +82,9 @@
   }
 
   function attach() {
-    // The host has no size, so where in the body it sits does not matter.
+    // Keep the host outside the editable body.
     if (!host.isConnected) {
-      document.body.prepend(host);
+      document.documentElement.append(host);
     }
     // The body's children, and <html>'s: setting the body of an HTML message
     // (setComposeDetails) replaces the whole <body> element.
@@ -132,7 +132,7 @@
     }
   }
 
-  // Editing can remove the toolbar like any other node: Backspace at the start
+  // Legacy: Editing can remove the toolbar like any other node: Backspace at the start
   // of a plain text message, select all + Delete, Cut. Put it straight back.
   // Re-parsing the message (e.g. a getComposeDetails/setComposeDetails round
   // trip) also leaves an empty copy of it behind, remove those (#667).
